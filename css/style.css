@@ -11,7 +11,7 @@
   --btn-black-hover: #262626;
   --border-hairline: #D4D1C8;  /* Filete fino das divisórias da navbar */
 
-  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-serif: 'Italianno', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 
   --radius-btn: 4px;           /* Canto levemente arredondado da referência */
@@ -146,7 +146,7 @@ h3 {
 
 .brand {
   font-family: var(--font-serif);
-  font-size: 1.38rem;
+  font-size: 1.80rem;
   font-weight: 400;
   letter-spacing: -0.01em;
   color: var(--text-primary);
