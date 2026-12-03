@@ -37,7 +37,43 @@ document.addEventListener('DOMContentLoaded', () => {
   } else {
     revealElements.forEach((el) => el.classList.add('is-visible'));
   }
+// 2.5 Efeito parallax suave na foto fullframe em relação à rolagem
+  const parallaxImg = document.querySelector('.fullframe-media img');
+  const parallaxSection = document.querySelector('.fullframe-showcase');
 
+  if (parallaxImg && parallaxSection) {
+    let ticking = false;
+
+    function updateParallax() {
+      const rect = parallaxSection.getBoundingClientRect();
+      const windowHeight = window.innerHeight;
+
+      // Calcula o progresso da seção enquanto ela passa pela tela (-1 a 1)
+      const totalTravel = windowHeight + rect.height;
+      const progress = (windowHeight - rect.top) / totalTravel;
+      const clamped = Math.max(0, Math.min(1, progress));
+
+      // Deslocamento vertical suave em pixels (ex.: -48px a +48px)
+      const offsetY = (clamped - 0.5) * 96;
+      parallaxImg.style.setProperty('--parallax-y', `${offsetY.toFixed(1)}px`);
+
+      ticking = false;
+    }
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          requestAnimationFrame(updateParallax);
+          ticking = true;
+        }
+      },
+      { passive: true }
+    );
+
+    window.addEventListener('resize', updateParallax, { passive: true });
+    updateParallax();
+  }
   // 3. Cursor artístico com resposta atrasada (somente dispositivos com mouse)
   const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
 
