@@ -1,9 +1,10 @@
 /**
- * Configuração centralizada do WhatsApp e animações sutis de entrada
+ * Configuração centralizada do WhatsApp, animações de rolagem
+ * e cursor artístico com atraso suave (inércia)
  */
 document.addEventListener('DOMContentLoaded', () => {
   // 1. Configure aqui o seu número com DDI (55) + DDD (98) + Número
-  const WHATSAPP_NUMBER = '5598999999999';
+  const WHATSAPP_NUMBER = '5511985308823';
 
   const ctaButtons = document.querySelectorAll('.js-whatsapp-cta');
   ctaButtons.forEach((button) => {
@@ -34,7 +35,51 @@ document.addEventListener('DOMContentLoaded', () => {
 
     revealElements.forEach((el) => observer.observe(el));
   } else {
-    // Fallback para navegadores antigos
     revealElements.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  // 3. Cursor artístico com resposta atrasada (somente dispositivos com mouse)
+  const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
+
+  if (!isTouchDevice) {
+    const cursorDot = document.createElement('div');
+    cursorDot.className = 'art-cursor';
+    cursorDot.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(cursorDot);
+
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+    let currentX = mouseX;
+    let currentY = mouseY;
+
+    // Quanto menor o valor (ex.: 0.065), mais lento e "pesado"/artístico é o atraso
+    const delayFactor = 0.065;
+
+    window.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      cursorDot.classList.add('is-active');
+    });
+
+    document.addEventListener('mouseleave', () => {
+      cursorDot.classList.remove('is-active');
+    });
+
+    // Expande sutilmente o cursor ao passar sobre botões e links
+    const interactiveEls = document.querySelectorAll('a, button, .photo-frame, .info-card, .guide-box');
+    interactiveEls.forEach((el) => {
+      el.addEventListener('mouseenter', () => cursorDot.classList.add('is-hover'));
+      el.addEventListener('mouseleave', () => cursorDot.classList.remove('is-hover'));
+    });
+
+    function animateCursor() {
+      currentX += (mouseX - currentX) * delayFactor;
+      currentY += (mouseY - currentY) * delayFactor;
+
+      cursorDot.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%)`;
+      requestAnimationFrame(animateCursor);
+    }
+
+    animateCursor();
   }
 });

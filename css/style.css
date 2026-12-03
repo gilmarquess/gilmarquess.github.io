@@ -1,24 +1,21 @@
 /* =========================================================
-   VARIÁVEIS & PALETA EDITORIAL (Papel Algodão + Terracota)
+   VARIÁVEIS — ESTÉTICA EDITORIAL MINIMALISTA (REFERÊNCIA)
    ========================================================= */
 :root {
-  --bg-page: #FAF7F2;
-  --bg-surface: #F3EDE3;
-  --bg-card: #FFFFFF;
-  --text-primary: #2F2E2C;
-  --text-secondary: #5E5B56;
-  --accent-terracotta: #B87356;
-  --accent-terracotta-hover: #9F5F44;
-  --accent-sage: #5E716A;
-  --border-subtle: #E4DDD2;
+  --bg-page: #EFEDE7;          /* Off-white papel quente da referência */
+  --bg-surface: #E7E4DC;       /* Tom secundário suave */
+  --bg-card: #F6F5F0;          /* Cartões levemente elevados */
+  --text-primary: #111111;     /* Preto editorial de alto contraste */
+  --text-secondary: #5C5B57;   /* Cinza quente para textos de apoio */
+  --btn-black: #000000;        /* Preto sólido do botão da referência */
+  --btn-black-hover: #262626;
+  --border-hairline: #D4D1C8;  /* Filete fino das divisórias da navbar */
 
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --radius-pill: 999px;
-  --transition-smooth: 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  --radius-btn: 4px;           /* Canto levemente arredondado da referência */
+  --radius-card: 8px;
 }
 
 /* =========================================================
@@ -37,8 +34,42 @@ html {
 
 body {
   background-color: var(--bg-page);
+  background-image:
+    radial-gradient(rgba(47, 46, 44, 0.032) 0.75px, transparent 0.75px),
+    radial-gradient(rgba(110, 102, 89, 0.028) 1px, transparent 1px),
+    repeating-linear-gradient(
+      27deg,
+      rgba(255, 255, 255, 0.14) 0px,
+      rgba(255, 255, 255, 0.14) 2px,
+      transparent 2px,
+      transparent 9px
+    ),
+    repeating-linear-gradient(
+      -63deg,
+      rgba(47, 46, 44, 0.015) 0px,
+      rgba(47, 46, 44, 0.015) 1px,
+      transparent 1px,
+      transparent 7px
+    ),
+    radial-gradient(circle at 18% 12%, rgba(255, 253, 248, 0.75) 0%, transparent 52%),
+    radial-gradient(circle at 85% 28%, rgba(226, 221, 211, 0.45) 0%, transparent 58%);
+  background-size:
+    14px 14px,
+    23px 23px,
+    180px 180px,
+    140px 140px,
+    100% 100%,
+    100% 100%;
+  background-position:
+    0 0,
+    7px 11px,
+    0 0,
+    0 0,
+    0 0,
+    0 0;
   color: var(--text-primary);
   font-family: var(--font-sans);
+  font-weight: 400;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
@@ -55,151 +86,185 @@ a {
 
 .container {
   width: 100%;
-  max-width: 1060px;
+  max-width: 1180px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 32px;
 }
 
 /* =========================================================
-   TIPOGRAFIA
+   TIPOGRAFIA EDITORIAL
    ========================================================= */
 h1, h2 {
   font-family: var(--font-serif);
-  font-weight: 600;
-  line-height: 1.15;
+  font-weight: 300;
+  line-height: 1.12;
   color: var(--text-primary);
 }
 
 h1 {
-  font-size: clamp(2.4rem, 4.5vw, 3.5rem);
-  letter-spacing: -0.01em;
+  font-size: clamp(2.5rem, 4.6vw, 3.7rem);
+  letter-spacing: -0.015em;
 }
 
 h2 {
-  font-size: clamp(1.9rem, 3.2vw, 2.5rem);
-  margin-bottom: 10px;
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  margin-bottom: 12px;
 }
 
 h3 {
   font-family: var(--font-sans);
-  font-size: 1.05rem;
-  font-weight: 600;
+  font-size: 1rem;
+  font-weight: 500;
   margin-bottom: 8px;
+  color: var(--text-primary);
 }
 
 /* =========================================================
-   CABEÇALHO
+   NAVBAR — PROPORÇÕES MAIS SUTIS E COMPACTAS
    ========================================================= */
 .site-header {
-  padding: 22px 0;
-  border-bottom: 1px solid rgba(228, 221, 210, 0.6);
+  padding: 16px 0;
+  background-color: rgba(239, 237, 231, 0.88);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid rgba(212, 209, 200, 0.55);
+  backdrop-filter: blur(8px);
 }
 
 .header-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 20px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
 }
 
 .brand {
   font-family: var(--font-serif);
-  font-size: 1.45rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
+  font-size: 1.38rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  padding-right: 22px;
 }
 
 .header-nav {
   display: flex;
-  gap: 28px;
-  font-size: 0.92rem;
-  color: var(--text-secondary);
+  align-items: center;
 }
 
 .header-nav a {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+  padding: 4px 18px;
+  border-left: 1px solid var(--border-hairline);
   transition: color 0.25s ease;
 }
 
+.header-nav a:last-child {
+  border-right: 1px solid var(--border-hairline);
+}
+
 .header-nav a:hover {
-  color: var(--accent-terracotta);
+  color: var(--text-primary);
+}
+
+/* Botão <Encomendar> compacto no estilo da referência */
+.btn-nav-encomendar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--btn-black);
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  padding: 9px 19px;
+  border-radius: var(--radius-btn);
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.btn-nav-encomendar:hover {
+  background-color: var(--btn-black-hover);
+  transform: translateY(-1px);
 }
 
 /* =========================================================
-   BOTÕES (CTA EMPÁTICO)
+   BOTÕES GERAIS
    ========================================================= */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 15px 30px;
-  border-radius: var(--radius-pill);
-  font-weight: 500;
-  font-size: 0.98rem;
-  transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+  padding: 15px 32px;
+  border-radius: var(--radius-btn);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  transition: background-color 0.25s ease, transform 0.25s ease;
 }
 
-.icon-btn {
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
-}
-
-.btn-primary {
-  background-color: var(--accent-terracotta);
+.btn-solid {
+  background-color: var(--btn-black);
   color: #FFFFFF;
-  box-shadow: 0 8px 22px rgba(184, 115, 86, 0.22);
 }
 
-.btn-primary:hover {
-  background-color: var(--accent-terracotta-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 12px 26px rgba(184, 115, 86, 0.28);
+.btn-solid:hover {
+  background-color: var(--btn-black-hover);
+  transform: translateY(-1px);
 }
 
 .btn-light {
   background-color: var(--bg-page);
   color: var(--text-primary);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
 }
 
 .btn-light:hover {
   background-color: #FFFFFF;
-  transform: translateY(-2px);
+  transform: translateY(-1px);
 }
 
 /* =========================================================
    1. HERO SECTION
    ========================================================= */
 .hero {
-  padding: 64px 0 80px;
+  padding: 68px 0 88px;
 }
 
 .hero-grid {
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
   align-items: center;
-  gap: 56px;
+  gap: 64px;
 }
 
 .eyebrow {
   display: inline-block;
-  font-size: 0.85rem;
-  letter-spacing: 0.06em;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent-sage);
-  font-weight: 600;
-  margin-bottom: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
 }
 
 .hero-subtitle {
-  margin-top: 18px;
-  font-size: 1.06rem;
+  margin-top: 20px;
+  font-size: 1.04rem;
   color: var(--text-secondary);
-  max-width: 500px;
+  max-width: 490px;
 }
 
 .hero-actions {
-  margin-top: 32px;
+  margin-top: 34px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -207,16 +272,15 @@ h3 {
 }
 
 .hero-note {
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   color: var(--text-secondary);
 }
 
 .photo-frame {
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-card);
   overflow: hidden;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-hairline);
   background-color: var(--bg-surface);
-  box-shadow: 0 20px 45px rgba(47, 46, 44, 0.08);
   aspect-ratio: 4 / 5;
 }
 
@@ -224,7 +288,7 @@ h3 {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.8s ease;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .photo-frame:hover img {
@@ -235,7 +299,8 @@ h3 {
    SEÇÕES GERAIS & PASSOS
    ========================================================= */
 .section {
-  padding: 76px 0;
+  padding: 84px 0;
+  border-top: 1px solid rgba(212, 209, 200, 0.65);
 }
 
 .section-alt {
@@ -244,109 +309,107 @@ h3 {
 
 .section-header {
   text-align: center;
-  max-width: 600px;
-  margin: 0 auto 48px;
+  max-width: 580px;
+  margin: 0 auto 52px;
 }
 
 .section-header p {
   color: var(--text-secondary);
-  font-size: 1rem;
+  font-size: 0.98rem;
 }
 
 .steps-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
+  gap: 36px;
 }
 
 .step-card {
   text-align: center;
-  padding: 24px 18px;
+  padding: 20px 16px;
 }
 
 .icon-circle {
-  width: 64px;
-  height: 64px;
+  width: 58px;
+  height: 58px;
   margin: 0 auto 20px;
   border-radius: 50%;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-hairline);
   background-color: var(--bg-card);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--accent-sage);
+  color: var(--text-primary);
 }
 
 .icon-circle svg {
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
 }
 
 .step-card p {
   color: var(--text-secondary);
-  font-size: 0.95rem;
+  font-size: 0.94rem;
 }
 
 /* =========================================================
    3. GUIA DA FOTO IDEAL
    ========================================================= */
 .guide-box {
-  background-color: var(--bg-page);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: 48px 44px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-card);
+  padding: 52px 48px;
 }
 
 .guide-columns {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 40px;
+  gap: 44px;
 }
 
 .guide-title {
-  font-size: 1.05rem;
+  font-size: 1rem;
+  font-weight: 500;
   margin-bottom: 18px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-hairline);
+  color: var(--text-primary);
 }
 
-.guide-title.positive {
-  color: var(--accent-sage);
-}
-
-.guide-title.negative {
-  color: var(--accent-terracotta);
+.guide-title.muted {
+  color: var(--text-secondary);
 }
 
 .guide-list {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 15px;
 }
 
 .guide-list li {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   color: var(--text-primary);
 }
 
 .guide-list svg {
-  width: 20px;
-  height: 20px;
+  width: 19px;
+  height: 19px;
   flex-shrink: 0;
   margin-top: 3px;
   color: var(--text-secondary);
 }
 
 .guide-footnote {
-  margin-top: 36px;
+  margin-top: 38px;
   padding-top: 22px;
-  border-top: 1px solid var(--border-subtle);
+  border-top: 1px solid var(--border-hairline);
   text-align: center;
-  font-size: 0.92rem;
+  font-size: 0.91rem;
   color: var(--text-secondary);
 }
 
@@ -361,40 +424,40 @@ h3 {
 
 .info-card {
   background-color: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 36px 32px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-card);
+  padding: 40px 32px;
   text-align: center;
 }
 
 .info-card p {
   color: var(--text-secondary);
-  font-size: 0.96rem;
+  font-size: 0.95rem;
 }
 
 /* =========================================================
    5. CTA FINAL
    ========================================================= */
 .cta-banner {
-  background-color: var(--accent-terracotta);
+  background-color: var(--btn-black);
   color: #FFFFFF;
-  padding: 76px 0;
+  padding: 84px 0;
   text-align: center;
 }
 
 .cta-inner {
-  max-width: 640px;
+  max-width: 620px;
 }
 
 .cta-banner h2 {
   color: #FFFFFF;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .cta-banner p {
-  color: rgba(255, 255, 255, 0.9);
-  margin-bottom: 30px;
-  font-size: 1.02rem;
+  color: rgba(255, 255, 255, 0.78);
+  margin-bottom: 32px;
+  font-size: 1rem;
 }
 
 /* =========================================================
@@ -402,8 +465,8 @@ h3 {
    ========================================================= */
 .site-footer {
   padding: 28px 0;
-  border-top: 1px solid var(--border-subtle);
-  font-size: 0.85rem;
+  border-top: 1px solid var(--border-hairline);
+  font-size: 0.84rem;
   color: var(--text-secondary);
 }
 
@@ -419,8 +482,8 @@ h3 {
    ========================================================= */
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(16px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal.is-visible {
@@ -432,9 +495,23 @@ h3 {
 .reveal-delay-2 { transition-delay: 0.24s; }
 
 /* =========================================================
-   RESPONSIVIDADE (MOBILE & TABLET)
+   RESPONSIVIDADE
    ========================================================= */
-@media (max-width: 860px) {
+@media (max-width: 880px) {
+  .header-nav {
+    display: none;
+  }
+
+  .brand {
+    font-size: 1.4rem;
+    padding-right: 0;
+  }
+
+  .btn-nav-encomendar {
+    padding: 10px 20px;
+    font-size: 0.86rem;
+  }
+
   .hero-grid,
   .steps-grid,
   .guide-columns,
@@ -443,7 +520,7 @@ h3 {
   }
 
   .hero {
-    padding: 40px 0 60px;
+    padding: 44px 0 64px;
   }
 
   .hero-media {
@@ -454,8 +531,57 @@ h3 {
   .guide-box {
     padding: 32px 22px;
   }
+}
 
-  .header-nav {
+/* =========================================================
+   CURSOR ARTÍSTICO COM RESPOSTA ATRASADA (INÉRCIA)
+   ========================================================= */
+.art-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 1px solid rgba(142, 142, 142, 0.45);
+  background-color: rgba(17, 17, 17, 0.04);
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transition:
+    width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    opacity 0.35s ease;
+}
+
+/* Pontinho central sutil simulando a ponta do pincel */
+.art-cursor::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--text-primary);
+  transform: translate(-50%, -50%);
+}
+
+.art-cursor.is-active {
+  opacity: 1;
+}
+
+.art-cursor.is-hover {
+  width: 46px;
+  height: 46px;
+  background-color: rgba(17, 17, 17, 0.06);
+  border-color: rgba(17, 17, 17, 0.7);
+}
+
+@media (pointer: coarse) {
+  .art-cursor {
     display: none;
   }
 }
