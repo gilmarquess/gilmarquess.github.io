@@ -1,9 +1,9 @@
 /**
- * Configuração centralizada do WhatsApp, animações de rolagem
- * e cursor artístico com atraso suave (inércia)
+ * Configuração centralizada do WhatsApp, animações de rolagem,
+ * cursor artístico com atraso suave e visualização de fotos em tela cheia
  */
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Configure aqui o seu número com DDI (55) + DDD (98) + Número
+  // 1. Configure aqui o seu número com DDI (55) + DDD + Número
   const WHATSAPP_NUMBER = '5511985308823';
 
   const ctaButtons = document.querySelectorAll('.js-whatsapp-cta');
@@ -37,7 +37,8 @@ document.addEventListener('DOMContentLoaded', () => {
   } else {
     revealElements.forEach((el) => el.classList.add('is-visible'));
   }
-// 2.5 Efeito parallax suave na foto fullframe em relação à rolagem
+
+  // 2.5 Efeito parallax suave na foto fullframe em relação à rolagem
   const parallaxImg = document.querySelector('.fullframe-media img');
   const parallaxSection = document.querySelector('.fullframe-showcase');
 
@@ -48,12 +49,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const rect = parallaxSection.getBoundingClientRect();
       const windowHeight = window.innerHeight;
 
-      // Calcula o progresso da seção enquanto ela passa pela tela (-1 a 1)
       const totalTravel = windowHeight + rect.height;
       const progress = (windowHeight - rect.top) / totalTravel;
       const clamped = Math.max(0, Math.min(1, progress));
 
-      // Deslocamento vertical suave em pixels (ex.: -48px a +48px)
       const offsetY = (clamped - 0.5) * 96;
       parallaxImg.style.setProperty('--parallax-y', `${offsetY.toFixed(1)}px`);
 
@@ -74,6 +73,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('resize', updateParallax, { passive: true });
     updateParallax();
   }
+
   // 3. Cursor artístico com resposta atrasada (somente dispositivos com mouse)
   const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
 
@@ -88,7 +88,6 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentX = mouseX;
     let currentY = mouseY;
 
-    // Quanto menor o valor (ex.: 0.065), mais lento e "pesado"/artístico é o atraso
     const delayFactor = 0.065;
 
     window.addEventListener('mousemove', (e) => {
@@ -101,8 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
       cursorDot.classList.remove('is-active');
     });
 
-    // Expande sutilmente o cursor ao passar sobre botões e links
-    const interactiveEls = document.querySelectorAll('a, button, .photo-frame, .info-card, .guide-box');
+    const interactiveEls = document.querySelectorAll('a, button, .photo-frame, .info-card, .guide-box, .gallery-card');
     interactiveEls.forEach((el) => {
       el.addEventListener('mouseenter', () => cursorDot.classList.add('is-hover'));
       el.addEventListener('mouseleave', () => cursorDot.classList.remove('is-hover'));
@@ -118,7 +116,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     animateCursor();
   }
-// 4. Movimento do container e sombra projetada dinâmica com o cursor
+
+  // 4. Movimento do container e sombra projetada dinâmica com o cursor
   const heroFrame = document.querySelector('.photo-frame');
 
   if (heroFrame && !isTouchDevice) {
@@ -127,11 +126,10 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentX = 0;
     let currentY = 0;
 
-    // Ajuste fino: valores menores deixam o movimento mais lento e orgânico
     const smoothFactor = 0.055;
-    const maxTiltDeg = 5.5;     // inclinação máxima do container
-    const maxMovePx = 12;       // deslocamento máximo do container
-    const shadowOffset = 22;    // deslocamento máximo da sombra na direção oposta
+    const maxTiltDeg = 5.5;
+    const maxMovePx = 12;
+    const shadowOffset = 22;
 
     window.addEventListener(
       'mousemove',
@@ -163,7 +161,6 @@ document.addEventListener('DOMContentLoaded', () => {
       const tiltX = -currentY * maxTiltDeg;
       const tiltY = currentX * maxTiltDeg;
 
-      // Sombra projetada se desloca no sentido oposto à inclinação
       const shadowX = -currentX * shadowOffset;
       const shadowY = 22 - currentY * shadowOffset;
       const shadowBlur = 42 + (Math.abs(currentX) + Math.abs(currentY)) * 10;
@@ -180,5 +177,64 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     animateFrameAndShadow();
+  }
+
+  // 5. Modal de visualização em tela cheia (Lightbox) para as fotos da galeria
+  const lightbox = document.getElementById('gallery-lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxCaption = document.getElementById('lightbox-caption');
+  const lightboxClose = lightbox?.querySelector('.lightbox-close');
+
+  if (lightbox && lightboxImg && lightboxCaption) {
+    function openLightbox(imgEl, captionText) {
+      lightboxImg.src = imgEl.getAttribute('src');
+      lightboxImg.alt = imgEl.getAttribute('alt') || 'Retrato em aquarela ampliado';
+      lightboxCaption.textContent = captionText || '';
+      lightbox.classList.add('is-open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('is-open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      setTimeout(() => {
+        if (!lightbox.classList.contains('is-open')) {
+          lightboxImg.src = '';
+        }
+      }, 300);
+    }
+
+    document.querySelectorAll('.gallery-item').forEach((item) => {
+      const img = item.querySelector('.gallery-card img');
+      const expandBtn = item.querySelector('.gallery-expand-btn');
+      const caption = item.querySelector('.gallery-caption')?.textContent.trim() || '';
+
+      if (!img) return;
+
+      expandBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openLightbox(img, caption);
+      });
+
+      img.addEventListener('click', () => {
+        openLightbox(img, caption);
+      });
+    });
+
+    lightboxClose?.addEventListener('click', closeLightbox);
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('is-open')) {
+        closeLightbox();
+      }
+    });
   }
 });
