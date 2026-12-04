@@ -276,25 +276,43 @@ h3 {
   color: var(--text-secondary);
 }
 
+/* =========================================================
+   CONTAINER COM MOVIMENTO E SOMBRA PROJETADA DINÂMICA
+   ========================================================= */
+.hero-media {
+  perspective: 1000px;
+}
+
 .photo-frame {
+  --frame-x: 0px;
+  --frame-y: 0px;
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --shadow-x: 0px;
+  --shadow-y: 22px;
+  --shadow-blur: 44px;
+
+  position: relative;
   border-radius: var(--radius-card);
   overflow: hidden;
   border: 1px solid var(--border-hairline);
   background-color: var(--bg-surface);
   aspect-ratio: 4 / 5;
+  transform-style: preserve-3d;
+  transform:
+    translate3d(var(--frame-x), var(--frame-y), 0)
+    rotateX(var(--tilt-x))
+    rotateY(var(--tilt-y));
+  box-shadow: var(--shadow-x) var(--shadow-y) var(--shadow-blur) rgba(17, 17, 17, 0.14);
+  will-change: transform, box-shadow;
 }
 
 .photo-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: scale(1.015);
 }
-
-.photo-frame:hover img {
-  transform: scale(1.02);
-}
-
 /* =========================================================
    SEÇÕES GERAIS & PASSOS
    ========================================================= */

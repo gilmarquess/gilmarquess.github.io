@@ -118,4 +118,67 @@ document.addEventListener('DOMContentLoaded', () => {
 
     animateCursor();
   }
+// 4. Movimento do container e sombra projetada dinâmica com o cursor
+  const heroFrame = document.querySelector('.photo-frame');
+
+  if (heroFrame && !isTouchDevice) {
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+
+    // Ajuste fino: valores menores deixam o movimento mais lento e orgânico
+    const smoothFactor = 0.055;
+    const maxTiltDeg = 5.5;     // inclinação máxima do container
+    const maxMovePx = 12;       // deslocamento máximo do container
+    const shadowOffset = 22;    // deslocamento máximo da sombra na direção oposta
+
+    window.addEventListener(
+      'mousemove',
+      (e) => {
+        const rect = heroFrame.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+
+        const normX = Math.max(-1, Math.min(1, (e.clientX - centerX) / (window.innerWidth * 0.5)));
+        const normY = Math.max(-1, Math.min(1, (e.clientY - centerY) / (window.innerHeight * 0.5)));
+
+        targetX = normX;
+        targetY = normY;
+      },
+      { passive: true }
+    );
+
+    document.addEventListener('mouseleave', () => {
+      targetX = 0;
+      targetY = 0;
+    });
+
+    function animateFrameAndShadow() {
+      currentX += (targetX - currentX) * smoothFactor;
+      currentY += (targetY - currentY) * smoothFactor;
+
+      const moveX = currentX * maxMovePx;
+      const moveY = currentY * maxMovePx;
+      const tiltX = -currentY * maxTiltDeg;
+      const tiltY = currentX * maxTiltDeg;
+
+      // Sombra projetada se desloca no sentido oposto à inclinação
+      const shadowX = -currentX * shadowOffset;
+      const shadowY = 22 - currentY * shadowOffset;
+      const shadowBlur = 42 + (Math.abs(currentX) + Math.abs(currentY)) * 10;
+
+      heroFrame.style.setProperty('--frame-x', `${moveX.toFixed(1)}px`);
+      heroFrame.style.setProperty('--frame-y', `${moveY.toFixed(1)}px`);
+      heroFrame.style.setProperty('--tilt-x', `${tiltX.toFixed(2)}deg`);
+      heroFrame.style.setProperty('--tilt-y', `${tiltY.toFixed(2)}deg`);
+      heroFrame.style.setProperty('--shadow-x', `${shadowX.toFixed(1)}px`);
+      heroFrame.style.setProperty('--shadow-y', `${shadowY.toFixed(1)}px`);
+      heroFrame.style.setProperty('--shadow-blur', `${shadowBlur.toFixed(1)}px`);
+
+      requestAnimationFrame(animateFrameAndShadow);
+    }
+
+    animateFrameAndShadow();
+  }
 });
